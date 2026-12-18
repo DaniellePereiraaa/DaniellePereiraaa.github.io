@@ -1,0 +1,53 @@
+---
+interface Props {
+  currentSection?: string;
+}
+const { currentSection = 'home' } = Astro.props;
+---
+
+<header class="header" id="header" role="banner">
+  <div class="container header-inner">
+    <a href="#home" class="logo" aria-label="Danielle Cristina Pereira - Home">DCP</a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#home" class="nav-link" data-section="home" aria-current={currentSection === 'home' ? 'page' : undefined}>Início</a>
+      <a href="#about" class="nav-link" data-section="about" aria-current={currentSection === 'about' ? 'page' : undefined}>Sobre</a>
+      <a href="#experience" class="nav-link" data-section="experience" aria-current={currentSection === 'experience' ? 'page' : undefined}>Experiência</a>
+      <a href="#projects" class="nav-link" data-section="projects" aria-current={currentSection === 'projects' ? 'page' : undefined}>Projetos</a>
+      <a href="#skills" class="nav-link" data-section="skills" aria-current={currentSection === 'skills' ? 'page' : undefined}>Habilidades</a>
+      <a href="#education" class="nav-link" data-section="education" aria-current={currentSection === 'education' ? 'page' : undefined}>Formação</a>
+      <a href="#contact" class="nav-link" data-section="contact" aria-current={currentSection === 'contact' ? 'page' : undefined}>Contato</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema" title="Alternar tema">
+        <svg class="sun-icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+        <svg class="moon-icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="menu-open icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+        <svg class="menu-close icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+  <a href="#home" class="nav-link" data-section="home">Início</a>
+  <a href="#about" class="nav-link" data-section="about">Sobre</a>
+  <a href="#experience" class="nav-link" data-section="experience">Experiência</a>
+  <a href="#projects" class="nav-link" data-section="projects">Projetos</a>
+  <a href="#skills" class="nav-link" data-section="skills">Habilidades</a>
+  <a href="#education" class="nav-link" data-section="education">Formação</a>
+  <a href="#contact" class="nav-link" data-section="contact">Contato</a>
+</nav>
